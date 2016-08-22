@@ -90,7 +90,46 @@ create (do not check “Deploy stream(s)”)
 definitions tab
 Deploy
 app.fleet-location-updater.spring.cloud.deployer.cloudfoundry.services=fleet-demo-configserver,fleet-demo-eureka
+```
+
+``` console
+$ cf apps
+admin として組織 pcfdev-org / スペース pcfdev-space 内のアプリを取得しています...
+OK
+
+名前                                            要求された状態   インスタンス   メモリー   ディスク   URL
+fake-p-mongodb                                  started          1/1            32M        512M       fake-p-mongodb.local.pcfdev.io
+fleet-demo-config-server                        started          1/1            512M       512M       fleet-demo-config-server.local.pcfdev.io
+fleet-demo-eureka-server                        started          1/1            512M       512M       fleet-demo-eureka-server.local.pcfdev.io
+fleet-demo-fleet-location-service               started          1/1            512M       512M       fleet-demo-fleet-location-service.local.pcfdev.io
+fleet-demo-service-location-service             started          1/1            512M       512M       fleet-demo-service-location-service.local.pcfdev.io
+fleet-demo-fleet-location-ws                    started          1/1            1G         512M       fleet-demo-fleet-location-ws.local.pcfdev.io
+fleet-demo-fleet-location-simulator             started          1/1            1G         512M       fleet-demo-fleet-location-simulator.local.pcfdev.io
+fleet-demo-dashboard                            started          1/1            1G         512M       fleet-demo-dashboard.local.pcfdev.io
+fleet-demo-dataflow-server                      started          1/1            1G         2G         fleet-demo-dataflow-server.local.pcfdev.io
+dataflow-server-ingest-rabbit                   started          1/1            1G         1G         dataflow-server-ingest-rabbit.local.pcfdev.io
+dataflow-server-ingest-fleet-location-updater   started          1/1            1G         1G         dataflow-server-ingest-fleet-location-updater.local.pcfdev.io
+dataflow-server-ingest-http                     started          1/1            1G         1G         dataflow-server-ingest-http.local.pcfdev.io
+
+$ cf services
+admin として組織 pcfdev-org / スペース pcfdev-space 内のサービスを取得しています...
+OK
+
+名前                      サービス       プラン      バインド済みアプリ                                                                                                                                                                                                                                                     最後の操作
+fleet-demo-eureka         ユーザー提供               fleet-demo-eureka-server, fleet-demo-fleet-location-service, fleet-demo-service-location-service, fleet-demo-fleet-location-ws, fleet-demo-fleet-location-simulator, fleet-demo-dashboard, fleet-demo-dataflow-server, dataflow-server-ingest-fleet-location-updater
+fleet-demo-mysql          p-mysql        512mb       fleet-demo-fleet-location-service                                                                                                                                                                                                                                      create は成功しました
+fleet-demo-mongodb        p-mongodb      standard    fleet-demo-service-location-service                                                                                                                                                                                                                                    update は成功しました
+fleet-demo-rabbitmq       p-rabbitmq     standard    fleet-demo-fleet-location-ws, fleet-demo-dataflow-server, dataflow-server-ingest-rabbit, dataflow-server-ingest-fleet-location-updater, dataflow-server-ingest-http                                                                                                    create は成功しました
+fleet-demo-stream-db      p-mysql        512mb       fleet-demo-dataflow-server, dataflow-server-ingest-rabbit, dataflow-server-ingest-fleet-location-updater, dataflow-server-ingest-http                                                                                                                                  create は成功しました
+fleet-demo-redis          p-redis        shared-vm   fleet-demo-dataflow-server, dataflow-server-ingest-rabbit, dataflow-server-ingest-fleet-location-updater, dataflow-server-ingest-http                                                                                                                                  create は成功しました
+fleet-demo-configserver   ユーザー提供               fleet-demo-eureka-server, fleet-demo-fleet-location-service, fleet-demo-service-location-service, fleet-demo-fleet-location-ws, fleet-demo-fleet-location-simulator, fleet-demo-dashboard, fleet-demo-dataflow-server, dataflow-server-ingest-fleet-location-updater
+```
+
+``` console
 ./insert-data.sh
+```
+
+```
 Simulator
 http://fleet-demo-fleet-location-simulator.local.pcfdev.io
 Start simulation
