@@ -73,14 +73,16 @@ cf push
 ```
 
 ```
-http://fleet-demo-dataflow-server.local.pcfdev.io/dashboard
+wget http://repo.spring.io/release/org/springframework/cloud/spring-cloud-dataflow-shell/1.0.0.RELEASE/spring-cloud-dataflow-shell-1.0.0.RELEASE.jar
+java -jar spring-cloud-dataflow-shell-1.0.0.RELEASE.jar
+```
 
-dataflow-shell
-wget http://repo.spring.io/milestone/org/springframework/cloud/spring-cloud-dataflow-shell/1.0.0.RC1/spring-cloud-dataflow-shell-1.0.0.RC1.jar
-java -jar spring-cloud-dataflow-shell-1.0.0.RC1.jar
+```
 dataflow config server http://fleet-demo-dataflow-server.local.pcfdev.io/
 app import --uri https://github.com/making/vehicle-fleet-demo/raw/master/platform/dataflow-server/src/main/resources/stream-apps.properties
-dataflow-dashboard
+
+```
+http://fleet-demo-dataflow-server.local.pcfdev.io/dashboard
 create stream tab
 ingest=http | fleet-location-updater --fleet-prefix=fleet-demo- | rabbit --rabbit.routingKey=fleet --rabbit.exchange=fleet
 create (do not check “Deploy stream(s)”)
