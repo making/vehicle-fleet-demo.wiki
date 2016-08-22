@@ -35,13 +35,33 @@ cf push
 
 cd ../dashboard
 cf push
+```
 
+``` console
+$ cf apps
+admin として組織 pcfdev-org / スペース pcfdev-space 内のアプリを取得しています...
+OK
+
+名前                                  要求された状態   インスタンス   メモリー   ディスク   URL
+fake-p-mongodb                        started          1/1            32M        512M       fake-p-mongodb.local.pcfdev.io
+fleet-demo-config-server              started          1/1            512M       512M       fleet-demo-config-server.local.pcfdev.io
+fleet-demo-eureka-server              started          1/1            512M       512M       fleet-demo-eureka-server.local.pcfdev.io
+fleet-demo-fleet-location-service     started          1/1            512M       512M       fleet-demo-fleet-location-service.local.pcfdev.io
+fleet-demo-service-location-service   started          1/1            512M       512M       fleet-demo-service-location-service.local.pcfdev.io
+fleet-demo-fleet-location-ws          started          1/1            1G         512M       fleet-demo-fleet-location-ws.local.pcfdev.io
+fleet-demo-fleet-location-simulator   started          1/1            1G         512M       fleet-demo-fleet-location-simulator.local.pcfdev.io
+fleet-demo-dashboard                  started          1/1            1G         512M       fleet-demo-dashboard.local.pcfdev.io
+```
+
+``` console
 cd ../platform/dataflow-server
 cf create-service p-rabbitmq standard fleet-demo-rabbitmq
 #cf create-service p-redis shared-vm fleet-demo-redis
 cf create-service p-mysql 512mb fleet-demo-stream-db
 cf push
+```
 
+```
 http://fleet-demo-dataflow-server.local.pcfdev.io/dashboard
 
 dataflow-shell
