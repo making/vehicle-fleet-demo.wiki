@@ -51,6 +51,17 @@ fleet-demo-service-location-service   started          1/1            512M      
 fleet-demo-fleet-location-ws          started          1/1            1G         512M       fleet-demo-fleet-location-ws.local.pcfdev.io
 fleet-demo-fleet-location-simulator   started          1/1            1G         512M       fleet-demo-fleet-location-simulator.local.pcfdev.io
 fleet-demo-dashboard                  started          1/1            1G         512M       fleet-demo-dashboard.local.pcfdev.io
+
+$ cf services
+admin として組織 pcfdev-org / スペース pcfdev-space 内のサービスを取得しています...
+OK
+
+名前                      サービス       プラン     バインド済みアプリ                                                                                                                                                                          最後の操作
+fleet-demo-configserver   ユーザー提供              fleet-demo-eureka-server, fleet-demo-fleet-location-service, fleet-demo-service-location-service, fleet-demo-fleet-location-ws, fleet-demo-fleet-location-simulator, fleet-demo-dashboard
+fleet-demo-eureka         ユーザー提供              fleet-demo-eureka-server, fleet-demo-fleet-location-service, fleet-demo-service-location-service, fleet-demo-fleet-location-ws, fleet-demo-fleet-location-simulator, fleet-demo-dashboard
+fleet-demo-mysql          p-mysql        512mb      fleet-demo-fleet-location-service                                                                                                                                                           create は成功しました
+fleet-demo-mongodb        p-mongodb      standard   fleet-demo-service-location-service                                                                                                                                                         update は成功しました
+fleet-demo-rabbitmq       p-rabbitmq     standard   fleet-demo-fleet-location-ws                                                                                                                                                                create は成功しました
 ```
 
 ``` console
