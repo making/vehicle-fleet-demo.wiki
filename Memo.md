@@ -80,6 +80,7 @@ java -jar spring-cloud-dataflow-shell-1.0.0.RELEASE.jar
 ```
 dataflow config server http://fleet-demo-dataflow-server.local.pcfdev.io/
 app import --uri https://github.com/making/vehicle-fleet-demo/raw/master/platform/dataflow-server/src/main/resources/stream-apps.properties
+```
 
 ```
 http://fleet-demo-dataflow-server.local.pcfdev.io/dashboard
