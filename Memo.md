@@ -1,41 +1,49 @@
 Welcome to the vehicle-fleet-demo wiki!
 
-```
+``` console
 cf dev start -m 12288
 
 mvn clean package -DskipTests=true
 
-
-
-serivce-brokers/fakse-p-mongodb
+cd serivce-broker/fakse-p-mongodb
 cf push
 cf create-service-broker p-mongodb fake fake http://fake-p-mongodb.local.pcfdev.io
 cf enable-service-access p-mongodb
-platform/configserver
+
+cd ../../platform/configserver
 cf push
 ./cups.sh
-platfomr/eureka
+
+cd ../../platfomr/eureka
 ./cups.sh
 cf push
-fleet-location-service
+
+cd ../../fleet-location-service
 cf create-service p-mysql 512mb fleet-demo-mysql
 cf push
-service-location-service
-cf create-service p-mongodb standard fleet-demo-mongoldb
+
+cd ../service-location-service
+cf create-service p-mongodb standard fleet-demo-mongodb
 cf push
-fleet-location-ws
+
+cd ../fleet-location-ws
 cf create-service p-rabbitmq standard fleet-demo-rabbitmq
 cf push
-fleet-location-simulator
+
+cd ../fleet-location-simulator
 cf push
-dashboard
+
+cd ../dashboard
 cf push
-platform/dataflow-server
+
+cd ../platform/dataflow-server
 cf create-service p-rabbitmq standard fleet-demo-rabbitmq
 cf create-service p-redis shared-vm fleet-demo-redis
 cf create-service p-mysql 512mb fleet-demo-stream-db
 cf push
+
 http://fleet-demo-dataflow-server.local.pcfdev.io/dashboard
+
 dataflow-shell
 wget http://repo.spring.io/milestone/org/springframework/cloud/spring-cloud-dataflow-shell/1.0.0.RC1/spring-cloud-dataflow-shell-1.0.0.RC1.jar
 java -jar spring-cloud-dataflow-shell-1.0.0.RC1.jar
