@@ -66,7 +66,7 @@ fleet-demo-rabbitmq       p-rabbitmq     standard   fleet-demo-fleet-location-ws
 
 ``` console
 cd ../platform/dataflow-server
-cf create-service p-rabbitmq standard fleet-demo-rabbitmq
+#cf create-service p-rabbitmq standard fleet-demo-rabbitmq
 #cf create-service p-redis shared-vm fleet-demo-redis
 cf create-service p-mysql 512mb fleet-demo-stream-db
 cf push
