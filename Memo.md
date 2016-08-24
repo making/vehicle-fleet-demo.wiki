@@ -1,5 +1,7 @@
 Welcome to the vehicle-fleet-demo wiki!
 
+The following procedure is only for **PCF Dev**.
+
 ``` console
 cf dev start -m 12288
 
