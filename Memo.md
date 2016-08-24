@@ -144,7 +144,8 @@ fork https://github.com/making/vehicle-config-repo and change domain in
 * insert-data.sh
 * cups.sh
 * dataflow-server.yml (in forked repo)
-* bootstrap.yml (change `url` and `label` if needed)
+* application.yml in config-server (change `spring.cloud.config.server.git.uri`)
+* bootstrap.yml (change `label` if needed)
 
 hint https://github.com/making/vehicle-fleet-demo/commit/bdbc63cbbf7e21560423889ba5ce454a3dfcbea1
  
