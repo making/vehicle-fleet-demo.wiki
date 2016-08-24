@@ -148,4 +148,5 @@ fork https://github.com/making/vehicle-config-repo and change domain in
 * bootstrap.yml (change `label` if needed)
 
 hint https://github.com/making/vehicle-fleet-demo/commit/bdbc63cbbf7e21560423889ba5ce454a3dfcbea1
- 
+
+And obviously, you should not use my fake mongo service broker :P.
